@@ -1,15 +1,70 @@
-# 元极恒一·全域网关
+# zongyuan-gateway 枢纽网关
 
-> ZONGYUAN-ROOT 数字资产宇宙 · **zongyuan-gateway** 域 · 记忆网关·双向同步
+路由网关内核：路由在册、默认拒绝、通行留痕、重放可验，纯标准库。
 
-- 架构公式：本体基线 + 全域资产台账 + 启动记忆 + 云端网关仲裁 = 自治智能体系
-- 启动指令：`元极恒一`
-- 记忆网关：https://www.huodouai.com/api/report/truth（备用 drama）
-- 总源主仓：https://github.com/tanbopiao/zongyuan-root
-- 锚定身份：DID-BR-000002 ｜ 生成时间：2026-11-22T23:52:40+08:00
+｜元枢体系 YUANSHU
 
-本仓为宇宙占位仓（boot seed），内容随总纲 V1.0 迭代；命名规范见《数字资产宇宙命名总纲-V1.0》。
+## 定名语义
 
-## Usage
+- 道统出处：枢纽者，众辐所凑；网关者，门以限行——所向有表，所禁有门
+- 工程映射：纯标准库的路由网关内核——路由注册制，未注册路径一律拒，裁决留痕可重演
 
-本仓为文档/设计稿集合，无需安装，直接浏览文件即可。
+## 这是什么
+
+一个纯标准库的路由网关内核：路由在册（精确路径与前缀路径分册注册，重复注册即拒）；过门裁决按「精确优先于前缀、前缀最长者胜」定序，未注册路径默认拒绝，不静默放行；每次放行或拒绝都记入只追加的通行簿（路径、路由、裁决、序号）；任意时刻可从通行簿重放裁决序，逐位一致——「裁决可重演」是本内核的第一契约；通行簿摘要在册，一字被改必现形。
+
+## 道统映射
+
+| 道统名 | 内核对象 | 职责 |
+|--------|----------|------|
+| 路由在册 | `register` | 精确与前缀分册注册，重复即拒，不静默覆盖 |
+| 所向有表 | `match` | 精确优先于前缀，前缀最长者胜 |
+| 所禁有门 | `handle` | 未注册路径默认拒绝，裁决一律留痕 |
+| 通行留痕 | `ledger` | 只追加通行簿：路径、路由、裁决、序号 |
+| 重放核验 | `replay` | 按簿重演裁决序，逐位一致 |
+| 摘要 | `digest` | SHA-256(canonical 通行簿)，篡改现形 |
+
+## 快速开始
+
+```python
+from zongyuan_gateway import Gateway
+
+gw = Gateway()
+gw.register("/health", "体检门")
+gw.register("/api/", "总门", prefix=True)
+gw.register("/api/v2/", "二版门", prefix=True)
+
+gw.handle("/api/v2/users")   # 放行（二版门：最长前缀胜）
+gw.handle("/secret")          # 拒绝（未注册路径默认拒）
+
+print(gw.ledger())            # 通行留痕
+print(gw.replay() == gw.ledger())  # True：裁决可重演
+print(gw.digest())            # 摘要：篡改现形
+```
+
+命令行：
+
+```bash
+python tools/zongyuan_gateway.py stats  ledger.json
+python tools/zongyuan_gateway.py digest ledger.json
+python tools/zongyuan_gateway.py replay ledger.json
+```
+
+## 设计约定
+
+- 纯标准库（`json`/`hashlib`），无第三方依赖，无网络服务。
+- 路由注册制：路径须以 `/` 开头，重复注册（含跨册同路径）一律 `GatewayError`，不静默覆盖。
+- 默认拒绝：未注册路径不猜测、不放行，裁决与拒绝理由同簿留痕。
+- 摘要基于通行簿原字节序：任何一字被改，重放摘要必不一致——「篡改现形」是本内核的第一契约。
+
+## 回归
+
+`regression.md` 登记回归铁律（路由、匹配、拒绝、日志、摘要五域契约）。运行：
+
+```bash
+python3 -m unittest discover -s . -p "test_*.py"
+```
+
+## 许可证
+
+MIT。仓库：<https://github.com/tanbopiao/zongyuan-gateway>
