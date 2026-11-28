@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tanbopiao/zongyuan-gateway",
+  "title": "Zongyuan Gateway",
+  "description": "Routing gateway kernel as an MCP server: registration-based exact and prefix routes with duplicate rejection, longest-prefix matching with exact-match precedence, default-deny handling with append-only pass ledger, bitwise replay, and SHA-256 tamper-evident digests.",
+  "repository": {
+    "url": "https://github.com/tanbopiao/zongyuan-gateway",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "transport": {
+    "type": "stdio"
+  }
+}

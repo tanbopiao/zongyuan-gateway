@@ -65,6 +65,16 @@ class MatchDomain(unittest.TestCase):
         gw.register("/api/", "总门", prefix=True)
         self.assertIsNone(gw.match("/web/index"))
 
+    def test_nonstring_path_rejected_as_gateway_error(self):
+        gw = Gateway()
+        gw.register("/api/", "总门", prefix=True)
+        for bad in (None, 42, b"/api/x"):
+            with self.assertRaises(GatewayError):
+                gw.match(bad)  # 非字符串路径拒以 GatewayError，不撞裸异常
+            with self.assertRaises(GatewayError):
+                gw.handle(bad)  # 过门同样拒收且不留痕
+        self.assertEqual(len(gw.ledger()), 0)
+
 
 class DenyDomain(unittest.TestCase):
     """拒绝域：未注册路径默认拒绝，不静默放行。"""

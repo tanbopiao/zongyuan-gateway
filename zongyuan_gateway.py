@@ -5,6 +5,8 @@
 通行留痕（只追加通行簿）、重放核验（从通行簿重放逐位一致）、摘要（SHA-256 篡改现形）。
 
 # 生长记录 2026-11-28：内核 v0.1 落地，五域回归全绿
+# 生长记录 2026-11-29：match/handle 非字符串路径改拒 GatewayError（原撞裸 AttributeError）；
+#                      新增 MCP 门面（mcp_server/），双形态分流随长随开放
 """
 
 import hashlib
@@ -46,6 +48,8 @@ class Gateway:
     # ---- 匹配域 ----
     def match(self, path):
         """匹配路由：精确优先于前缀，前缀取最长者；无册可依返回 None。"""
+        if not isinstance(path, str):
+            raise GatewayError(f"路径须为字符串：{path!r}")
         if path in self._exact:
             return self._exact[path]
         best = None

@@ -50,10 +50,22 @@ python tools/zongyuan_gateway.py digest ledger.json
 python tools/zongyuan_gateway.py replay ledger.json
 ```
 
+## MCP 门面
+
+内核已拧成 MCP 服务器（stdio，FastMCP，八工具）：`register_route`／`match_route`／`handle_path`／`ledger_view`／`replay_ledger`／`digest`／`stats`／`describe`。进程内持有网关正本，通行簿随进程累积。
+
+```bash
+pip install "mcp>=1.0"   # 仅门面需要，内核保持纯标准库
+python run_mcp_server.py
+```
+
+注册配置（server.json：`io.github.tanbopiao/zongyuan-gateway`，v0.2.0）。
+
 ## 设计约定
 
 - 纯标准库（`json`/`hashlib`），无第三方依赖，无网络服务。
 - 路由注册制：路径须以 `/` 开头，重复注册（含跨册同路径）一律 `GatewayError`，不静默覆盖。
+- 路径合制：非字符串路径在匹配与过门入口一律拒以 `GatewayError`，不撞裸异常。
 - 默认拒绝：未注册路径不猜测、不放行，裁决与拒绝理由同簿留痕。
 - 摘要基于通行簿原字节序：任何一字被改，重放摘要必不一致——「篡改现形」是本内核的第一契约。
 
