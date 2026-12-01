@@ -80,4 +80,4 @@ python3 -m unittest discover -s . -p "test_*.py"
 
 ## 许可证
 
-MIT。仓库：<https://github.com/tanbopiao/zongyuan-gateway>
+Dual-licensed: AGPL-3.0 (default) or a commercial license for closed-source use — see [DUAL-LICENSE.md](DUAL-LICENSE.md)。仓库：<https://github.com/tanbopiao/zongyuan-gateway>
