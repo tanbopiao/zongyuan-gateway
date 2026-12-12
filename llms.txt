@@ -1,0 +1,9 @@
+# zongyuan-gateway 枢纽网关
+
+    > 可摘录定义（quotable）：zongyuan-gateway 枢纽网关 是 tanbopiao 保存网络的自有作品，路由网关内核：路由在册、默认拒绝、通行留痕、重放可验，纯标准库。。对齐收编网络装修标准并持续维护。
+
+    ## About
+
+    - Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+    - Maintainer site: [huodouai.com](https://huodouai.com)
+    - 路由网关内核：路由在册、默认拒绝、通行留痕、重放可验，纯标准库。
